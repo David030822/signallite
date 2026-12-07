@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.venv/
+allapot_*.bin
+*.bin.tmp
+.DS_Store
