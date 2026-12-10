@@ -83,7 +83,7 @@ pres.addSection({ title: "Bevezetés" });
   });
   label(s, "MK", 7.76, y, 0.66, 0.38, { fill: C.accent2, color: C.text1, mono: true, fontSize: 13 });
   text(s, "Demeter Dávid  ·  Haladó kriptográfia és számítógépbiztonság  ·  2026. december", { x: 0.6, y: 4.95, w: 8.8, h: 0.3, fontSize: 12, color: C.background2 });
-  s.addNotes("Köszöntés. A projekt egy Signal-típusú, végpontok között titkosított üzenetküldő. Az alsó sor a kulcsok útját mutatja: a hosszú távú és az prekey-kből közös titok (SK) lesz, abból gyökérkulcs, lánckulcs, végül üzenetenként egy üzenetkulcs. Erről szól az egész előadás.");
+  s.addNotes("Köszöntés. A projekt egy Signal-típusú, végpontok között titkosított üzenetküldő. Az alsó sor a kulcsok útját mutatja: a hosszú távú és a prekey-kből közös titok (SK) lesz, abból gyökérkulcs, lánckulcs, végül üzenetenként egy üzenetkulcs. Erről szól az egész előadás.");
 }
 
 // ============================================================================
@@ -161,7 +161,7 @@ pres.addSection({ title: "Elmélet" });
   s.addText("Hat kész primitívből épül; saját kód csak a protokoll", { placeholder: "title" });
   const prim = [
     ["X25519", "Diffie-Hellman kulcscsere elliptikus görbén", "6. előadás: DH kulcscsere"],
-    ["Ed25519", "digitális aláírás az prekey-n", "6. előadás: Schnorr aláírás"],
+    ["Ed25519", "digitális aláírás a prekey-n", "6. előadás: Schnorr aláírás"],
     ["HKDF-SHA256", "kulcsszármaztatás a DH kimenetekből", "2-3. előadás: hash függvények"],
     ["HMAC-SHA256", "a láncok egyirányú léptetése", "hash alapú MAC; a MAC fogalma: 4. előadás"],
     ["ChaCha20-Poly1305", "hitelesített titkosítás (AEAD)", "4. előadás"],
@@ -351,7 +351,7 @@ pres.addSection({ title: "Eredmények" });
     ["Egy bit átírása az üzenetben", "elutasítva", "Poly1305 címke (AEAD)"],
     ["A fejléc sorszámának átírása", "elutasítva", "a fejléc hitelesített társított adat"],
     ["Üzenet visszajátszása", "elutasítva", "egyszer használható üzenetkulcs"],
-    ["Hamis SPK a szervertől", "megszakad", "Ed25519 aláírás az prekey-n"],
+    ["Hamis SPK a szervertől", "megszakad", "Ed25519 aláírás a prekey-n"],
     ["Régi üzenetek ellopott állapottal", "elutasítva", "kulcstörlés és OPK (forward secrecy)"],
     ["Új üzenetek ellopott állapottal", "egy váltás után kiesik", "DH ratchet (post-compromise security)"],
     ["Teljes kulcscsere a szerveren (MITM)", "sikerül", "csak a biztonsági szám összevetése"],

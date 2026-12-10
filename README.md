@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ## Futtatás
 
-**Tesztek** (28 teszt, néhány másodperc):
+**Tesztek** (35 teszt, néhány másodperc):
 
 ```bash
 python -m pytest -q
@@ -49,6 +49,20 @@ A csevegő parancsai: `/chat <név>`, `/szam` (biztonsági szám), `/allapot` (a
 protokoll lépéseit (X3DH, DH ratchet lépés, üzenetkulcsok eleje). Az állapot jelszóval titkosítva
 az `allapot_<név>.bin` fájlba kerül; a jelszó megadható az `E2EE_JELSZO` környezeti változóban is.
 
+## Bemutató macOS-en
+
+```bash
+./mac_setup.sh               # egyszer: .venv, függőségek, 35 teszt, a forgatókönyv csendes futtatása
+./mac_demo.sh vizualis       # vizuális bemutató: 7 jelenet, színes kulcsokkal, Enterre lép (képek: bemutato/demo_kepek/)
+./mac_demo.sh                # élő csevegés: szerver, Bob, Alice három Terminal ablakban egymás mellett
+./mac_demo.sh forgatokonyv   # a 10 lépéses forgatókönyv, Enterre lép tovább
+./mac_demo.sh forgatokonyv 9 # csak egy lépés
+```
+
+A `mac_demo.sh` törli a régi `allapot_*.bin` fájlokat, leállítja a 8080-as porton maradt szervert,
+és beállítja az `E2EE_JELSZO=demo` jelszót. Az első futtatáskor a macOS engedélyt kérhet, hogy a
+Terminal vezérelje a Terminalt.
+
 ## Felépítés
 
 | Fájl | Feladat |
@@ -62,9 +76,11 @@ az `allapot_<név>.bin` fájlba kerül; a jelszó megadható az `E2EE_JELSZO` k�
 | `e2ee/client.py` | a szerver hívása a kliensből |
 | `e2ee/cli.py` | parancssoros csevegő |
 | `demo/bemutato.py` | a bemutató forgatókönyve, támadásokkal |
+| `demo/vizualis.py` | vizuális bemutató: 7 jelenet, a kulcsok színcsíkként |
 | `tests/` | egységtesztek és teljes rendszerteszt valódi HTTP szerverrel |
 | `diagrams/` | az X3DH és a Double Ratchet ábrája |
 | `bemutato/` | a bemutató diáinak forrása (`build.js`) és PowerPoint-másolata |
+| `mac_setup.sh`, `mac_demo.sh` | előkészítés és a bemutató indítása macOS-en |
 
 ## A protokoll röviden
 
@@ -81,7 +97,7 @@ SK  = HKDF(0xFF…FF ‖ DH1 ‖ DH2 ‖ DH3 ‖ DH4)
 AD  = IK_A ‖ IK_B          minden üzenet hitelesített társított adata
 ```
 
-Az első üzenet viszi `IK_A`-t, `EK_A`-t és az prekey-k azonosítóit; Bob ezekből ugyanazt az
+Az első üzenet viszi `IK_A`-t, `EK_A`-t és a prekey-k azonosítóit; Bob ezekből ugyanazt az
 `SK`-t számolja ki, és törli az OPK privát részét.
 
 **Double Ratchet.** Az `SK` a gyökérlánc kezdőértéke.

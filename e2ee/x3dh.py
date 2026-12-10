@@ -125,7 +125,7 @@ class InitiatorResult:
 def initiate(alice: IdentityKeys, bundle: PreKeyBundle) -> InitiatorResult:
     """Alice oldala: Bob kulcscsomagjából kiszámolja a közös titkot."""
     if not verify_bundle(bundle):
-        raise X3DHError("az prekey (SPK) aláírása érvénytelen, a kulcsegyeztetés megszakad")
+        raise X3DHError("a prekey (SPK) aláírása érvénytelen, a kulcsegyeztetés megszakad")
 
     ek_priv, ek_pub = p.dh_keypair()
     dhs = [
